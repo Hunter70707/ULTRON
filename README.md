@@ -23,7 +23,7 @@ ULTRON is an **AI Assistant UI** that turns your desktop into the command center
 
 ## 🚀 Quick Start (Windows)
 
-1. Download **`ULTRON.exe`** from this repository
+1. Download **`ULTRON.exe`** from the [Releases](https://github.com/Hunter70707/ULTRON/releases) page
 2. Double-click it — ULTRON opens in your browser
 3. Keep the small black window open while using ULTRON (close it to stop)
 
@@ -64,7 +64,7 @@ GOOS=windows GOARCH=amd64 go build -o ULTRON.exe .
 
 ```
 ULTRON/
-├── ULTRON.exe        # Ready-to-run Windows app
+├── ULTRON.exe        # In Releases — Ready-to-run Windows app
 ├── index.html        # Complete UI (all 25 screens)
 ├── main.go           # Go wrapper — serves UI + opens browser
 ├── assets/           # Robot hero + background artwork
