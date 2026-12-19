@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ULTRON — Think • Command • Achieve</title>
+<style>
+:root{--bg:#02060f;--navy:#04101f;--panel:rgba(6,22,42,.72);--panel2:rgba(8,30,58,.55);--line:rgba(0,229,255,.35);--line2:rgba(90,160,255,.18);--cyan:#00e5ff;--blue:#2ea8ff;--violet:#9d6bff;--gold:#f5c451;--txt:#eef6ff;--mut:#9db8d6;--grn:#2ee66b;--red:#ff4d5e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,Manrope,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);overflow:hidden;font-size:14px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(1100px 600px at 72% -10%,rgba(20,90,200,.35),transparent 60%),radial-gradient(900px 700px at 8% 110%,rgba(90,40,190,.28),transparent 60%),linear-gradient(180deg,#03101f,#01040a 70%);z-index:-2}
+#stars{position:fixed;inset:0;z-index:-1;opacity:.8}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(0,180,255,.35);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* ===== header ===== */
+header{height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,rgba(6,24,48,.85),rgba(3,12,26,.75));backdrop-filter:blur(14px);position:relative;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;min-width:196px}
+.emblem{width:38px;height:38px;display:grid;place-items:center;font-size:26px;font-weight:900;background:linear-gradient(160deg,#bfe9ff,#1e90ff 55%,#5b2ee5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(0,200,255,.8))}
+.brand h1{font-size:21px;letter-spacing:3px;background:linear-gradient(180deg,#fff,#9fd4ff 60%,#3d9bff);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.brand small{font-size:9.5px;letter-spacing:1.6px;color:var(--mut)}
+.search{flex:1;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:9px;background:rgba(4,20,40,.75);border:1px solid var(--line);border-radius:999px;padding:8px 16px;box-shadow:0 0 18px rgba(0,170,255,.25),inset 0 0 18px rgba(0,120,255,.12)}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--txt)}
+.search input::placeholder{color:#7fa3c8}
+.hright{display:flex;align-items:center;gap:14px;margin-left:auto}
+.online{color:var(--grn);font-weight:600;display:flex;gap:6px;align-items:center}
+.online i{width:9px;height:9px;border-radius:50%;background:var(--grn);box-shadow:0 0 10px var(--grn);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.iconbtn{position:relative;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:#cfe8ff}
+.iconbtn:hover{background:rgba(0,160,255,.15)}
+.badge{position:absolute;top:1px;right:1px;background:var(--red);color:#fff;font-size:9px;font-weight:700;border-radius:99px;padding:1px 5px}
+.avatar{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd4ff,#1450b4 60%,#2a1060);border:2px solid var(--cyan);display:grid;place-items:center;font-weight:800;box-shadow:0 0 14px rgba(0,200,255,.6)}
+.winbtns{display:flex;gap:4px;color:#cfe8ff}.winbtns button{width:38px;height:30px;border-radius:6px}.winbtns button:hover{background:rgba(0,160,255,.18)}.winbtns .x:hover{background:#c42b3c;color:#fff}
+/* ===== layout ===== */
+#shell{display:flex;height:calc(100vh - 58px)}
+aside{width:206px;flex:none;border-right:1px solid var(--line2);background:linear-gradient(180deg,rgba(4,16,34,.88),rgba(2,8,20,.92));backdrop-filter:blur(16px);overflow-y:auto;padding:10px 8px 12px;transition:width .25s;z-index:20}
+aside.collapsed{width:62px}aside.collapsed .lbl,aside.collapsed .sec,aside.collapsed .sidefoot .lbl{display:none}
+.sec{font-size:9.5px;letter-spacing:2px;color:#6f93bd;margin:13px 10px 5px;font-weight:700}
+.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:6.5px 10px;border-radius:9px;color:#d7e9ff;font-size:13px;border:1px solid transparent;white-space:nowrap}
+.nav svg{flex:none}
+.nav:hover{background:rgba(0,150,255,.12)}
+.nav.on{background:linear-gradient(90deg,rgba(0,140,255,.45),rgba(0,90,255,.12));border-color:var(--line);box-shadow:0 0 16px rgba(0,170,255,.35),inset 0 0 14px rgba(0,170,255,.18);color:#fff}
+.sidefoot{margin-top:16px;border-top:1px solid var(--line2);padding-top:10px}
+main{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;padding:14px 16px 8px}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px);box-shadow:0 0 24px rgba(0,140,255,.14),inset 0 1px 0 rgba(160,220,255,.14)}
+/* ===== dashboard hero ===== */
+#dash{display:grid;grid-template-columns:1fr 318px;gap:14px}
+.hero{position:relative;min-height:392px;overflow:hidden;border-radius:20px;border:1px solid var(--line2)}
+.hero .robot{position:absolute;inset:0;background:url(assets/hero.jpg) left center/cover no-repeat;filter:saturate(1.12)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 34%,rgba(2,10,24,.55) 58%,rgba(2,10,24,.88) 82%),linear-gradient(0deg,rgba(2,8,18,.92),transparent 42%)}
+.hero .ring{position:absolute;left:13%;top:16%;width:230px;height:230px;border:1.5px solid rgba(0,229,255,.5);border-radius:50%;transform:rotateX(72deg);animation:spin 14s linear infinite;box-shadow:0 0 24px rgba(0,200,255,.35)}
+.hero .ring.r2{width:300px;height:300px;left:9.5%;top:9%;border-color:rgba(157,107,255,.45);animation-duration:22s;animation-direction:reverse}
+@keyframes spin{to{transform:rotateX(72deg) rotateZ(360deg)}}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;text-align:right;padding:26px 30px 22px}
+.hero-in h2{font-size:clamp(30px,3.4vw,46px);font-weight:800;text-shadow:0 2px 24px rgba(0,120,255,.65)}
+.hero-in h2 b{background:linear-gradient(90deg,#8fdcff,#2ea8ff,#9d6bff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px}
+.hero-in p{font-size:clamp(15px,1.5vw,20px);color:#e6f3ff;margin-top:4px}
+.hero-in .tag{color:var(--mut);letter-spacing:2.5px;font-size:12px;margin-top:5px}
+#wave{width:min(430px,90%);height:44px;margin:12px 0 4px}
+.cmd{display:flex;align-items:center;gap:10px;width:min(560px,96%);background:rgba(3,18,38,.82);border:1.5px solid var(--cyan);border-radius:999px;padding:7px 8px 7px 18px;box-shadow:0 0 26px rgba(0,200,255,.45)}
+.cmd input{flex:1;background:none;border:none;outline:none;font-size:15px}
+.cmd input::placeholder{color:#8fb4d9}
+.send{width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,#37c8ff,#1463e0);display:grid;place-items:center;box-shadow:0 0 16px rgba(0,190,255,.8);flex:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:13px}
+.chip{border:1px solid var(--line);background:rgba(5,24,48,.75);border-radius:999px;padding:6px 14px;font-size:12.5px;color:#d9ecff}
+.chip:hover{background:rgba(0,150,255,.3);box-shadow:0 0 14px rgba(0,180,255,.4)}
+/* right column */
+.rightcol{display:flex;flex-direction:column;gap:14px}
+.sys{padding:15px 17px}
+.sys h3,.panel h3{font-size:15px;display:flex;align-items:center;gap:8px}
+.pill{margin-left:auto;font-size:10.5px;color:#06280f;background:var(--grn);font-weight:700;border-radius:99px;padding:2.5px 9px}
+.gauges{display:flex;justify-content:space-around;margin:14px 0 10px}
+.gauge{text-align:center}
+.gauge .ring2{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),rgba(70,110,160,.25) 0);position:relative}
+.gauge .ring2::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#051426}
+.gauge b{position:relative;font-size:17px}
+.gauge span{display:block;margin-top:6px;color:var(--mut);font-size:11.5px;letter-spacing:1px}
+.net{border-top:1px solid var(--line2);padding-top:9px;color:var(--mut);font-size:12.5px;display:flex;gap:14px;align-items:center}
+.net b{color:#fff}.up{color:var(--grn)}.dn{color:var(--red)}
+#netchart{width:100%;height:44px;margin-top:6px}
+.voice{padding:16px;text-align:center;border-color:rgba(157,107,255,.55);box-shadow:0 0 28px rgba(130,80,255,.3)}
+.voice .x{float:right;color:var(--mut)}
+.micwrap{width:118px;height:118px;margin:4px auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,200,255,.28),rgba(80,40,200,.12) 65%,transparent 72%);border:2px solid var(--cyan);box-shadow:0 0 34px rgba(0,200,255,.65),inset 0 0 30px rgba(0,160,255,.4);position:relative}
+.micwrap::after{content:"";position:absolute;inset:-13px;border-radius:50%;border:1.5px solid rgba(157,107,255,.55);animation:pulse 2.4s infinite}
+.voice.listening .micwrap{animation:micpulse 1.1s infinite}
+@keyframes micpulse{50%{box-shadow:0 0 55px rgba(0,220,255,.95),inset 0 0 40px rgba(0,190,255,.7)}}
+.voice h4{font-size:17px}.voice p{color:var(--mut);margin-top:3px}
+#vwave{width:88%;height:30px;margin:8px auto 2px;display:block}
+/* quick actions + bottom */
+.secbar{display:flex;align-items:center;gap:9px;margin:16px 2px 10px;font-size:16px;font-weight:700}
+.secbar .bolt{color:var(--gold);filter:drop-shadow(0 0 8px rgba(245,196,81,.8))}
+.secbar a{margin-left:auto;color:var(--cyan);font-size:12.5px;cursor:pointer}
+.qa{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.qcard{padding:19px 10px 15px;text-align:center;border-radius:16px;position:relative;transition:.2s}
+.qcard:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,150,255,.35);border-color:var(--cyan)}
+.qcard .ic{width:52px;height:52px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,190,255,.35),transparent 70%);color:var(--cyan)}
+.qcard:nth-child(4) .ic{color:var(--violet)}.qcard:nth-child(5) .ic{color:#c9a7ff}
+.qcard b{font-size:14.5px;display:block}.qcard span{color:var(--mut);font-size:11.5px}
+.qcard .arr{position:absolute;top:10px;right:12px;color:var(--cyan)}
+.bottom{display:grid;grid-template-columns:1.15fr 1.5fr 1.15fr;gap:12px;margin-top:14px}
+.panel{padding:14px 16px;border-radius:16px}
+.panel h3 a{margin-left:auto;color:var(--cyan);font-size:12px;font-weight:500;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(90,160,255,.09);font-size:13px}
+.row:last-child{border-bottom:none}
+.row time{margin-left:auto;color:var(--mut);font-size:11.5px;white-space:nowrap}
+.dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;background:rgba(0,160,255,.16);color:var(--cyan)}
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}
+.agent{border:1px solid var(--line2);border-radius:13px;padding:11px 6px;text-align:center;background:rgba(4,18,38,.6)}
+.agent .face{width:46px;height:46px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);color:var(--c);box-shadow:0 0 16px var(--c);background:radial-gradient(circle,rgba(0,150,255,.25),transparent 70%)}
+.agent b{font-size:12.5px;display:block}.agent span{font-size:11px;color:var(--grn)}.agent span.run{color:var(--gold)}
+.task input{accent-color:var(--cyan);width:16px;height:16px}
+.task.done label{text-decoration:line-through;color:var(--mut)}
+footer{display:flex;align-items:center;justify-content:center;gap:26px;padding:13px 4px 9px;position:relative}
+.platform{letter-spacing:3px;font-size:12.5px;color:#cfe8ff;padding:8px 34px;border-top:2px solid var(--cyan);border-radius:50%;box-shadow:0 -8px 26px rgba(0,190,255,.35);background:radial-gradient(60% 130% at 50% 0,rgba(0,150,255,.28),transparent)}
+.clock{position:absolute;right:6px;text-align:right;color:var(--mut);font-size:12px}.clock b{color:#fff;font-size:14px;display:block}
+/* ===== inner screens ===== */
+.screen{display:none;animation:fade .3s}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.screen.on{display:block}
+.shead{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line2);padding:24px 28px;margin-bottom:14px;background:linear-gradient(90deg,rgba(3,14,30,.92),rgba(3,14,30,.55)),url(assets/bg.jpg) center/cover}
+.shead h2{font-size:27px}.shead h2 b{color:var(--cyan)}
+.shead p{color:var(--mut);margin-top:5px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
+.card{padding:16px;border-radius:16px}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(0,170,255,.15);color:var(--cyan);margin-bottom:10px;box-shadow:inset 0 0 14px rgba(0,170,255,.2)}
+.card b{font-size:14.5px}.card p{color:var(--mut);font-size:12.5px;margin-top:4px;line-height:1.5}
+.card .meta{margin-top:11px;display:flex;gap:8px;align-items:center;font-size:11.5px}
+.tag2{border:1px solid var(--line);color:var(--cyan);border-radius:99px;padding:2px 9px}
+.tag2.g{color:var(--grn);border-color:rgba(46,230,107,.5)}.tag2.y{color:var(--gold);border-color:rgba(245,196,81,.5)}.tag2.v{color:#c9a7ff;border-color:rgba(157,107,255,.55)}
+.btn{background:linear-gradient(140deg,#1fb6ff,#145fe0);border-radius:10px;padding:8px 16px;font-weight:600;box-shadow:0 0 16px rgba(0,170,255,.4)}
+.btn.ghost{background:rgba(0,140,255,.1);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:linear-gradient(140deg,#ff5a6a,#c41f33)}
+.bar{height:8px;border-radius:99px;background:rgba(80,130,190,.25);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 12px rgba(0,200,255,.7);transition:width .6s}
+.switch{width:44px;height:24px;border-radius:99px;background:rgba(90,130,180,.35);position:relative;flex:none;transition:.2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#cfe8ff;transition:.2s}
+.switch.on{background:linear-gradient(90deg,#0aa8ff,#6a3df0);box-shadow:0 0 14px rgba(0,180,255,.6)}
+.switch.on::after{left:23px;background:#fff}
+.split{display:grid;grid-template-columns:270px 1fr;gap:12px;align-items:start}
+.listitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:12px;border:1px solid transparent}
+.listitem:hover,.listitem.on{background:rgba(0,140,255,.14);border-color:var(--line2)}
+.listitem small{display:block;color:var(--mut)}
+.chatbox{display:flex;flex-direction:column;height:calc(100vh - 320px);min-height:380px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:76%;padding:12px 15px;border-radius:16px;line-height:1.55;font-size:13.5px}
+.msg.ai{align-self:flex-start;background:rgba(6,30,60,.85);border:1px solid var(--line2);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:linear-gradient(140deg,rgba(0,150,255,.5),rgba(90,50,220,.5));border:1px solid var(--line);border-bottom-right-radius:5px}
+.msg .who{font-size:10.5px;letter-spacing:1.5px;color:var(--cyan);margin-bottom:4px;font-weight:700}
+.msg code{background:rgba(0,0,0,.45);padding:1px 6px;border-radius:6px;color:#8fdcff}
+.composer{display:flex;gap:9px;padding:12px;border-top:1px solid var(--line2)}
+.composer input,.composer textarea{flex:1;background:rgba(3,16,34,.8);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none;resize:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-size:11px;letter-spacing:1.4px;padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid rgba(90,160,255,.1)}
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kcol{padding:13px;border-radius:16px}.kcol h4{margin-bottom:10px}
+.ktask{background:rgba(5,24,50,.8);border:1px solid var(--line2);border-radius:12px;padding:11px;margin-bottom:9px;font-size:13px}
+.ktask small{color:var(--mut);display:block;margin-top:4px}
+.code{font-family:Consolas,"JetBrains Mono",monospace;font-size:12.5px;line-height:1.7;background:rgba(1,6,16,.85);border-radius:14px;padding:16px;overflow:auto;white-space:pre}
+.code .k{color:#c792ea}.code .s{color:#9fe870}.code .f{color:#5ec8ff}.code .c{color:#5f7fa3}
+.nodes{position:relative;min-height:340px;border-radius:16px;background:radial-gradient(circle,rgba(0,170,255,.14) 1.2px,transparent 1.2px) 0 0/26px 26px,rgba(3,14,30,.6);border:1px solid var(--line2);overflow:hidden}
+.node{position:absolute;width:158px;padding:12px;border-radius:14px;background:rgba(6,28,56,.92);border:1px solid var(--cyan);box-shadow:0 0 20px rgba(0,180,255,.35);font-size:12.5px}
+.node b{display:block;font-size:13px}.node span{color:var(--mut)}
+.bigcore{width:210px;height:210px;margin:10px auto;border-radius:50%;display:grid;place-items:center;border:2px solid var(--cyan);background:radial-gradient(circle,rgba(0,210,255,.4),rgba(90,40,220,.15) 60%,transparent 72%);box-shadow:0 0 70px rgba(0,200,255,.65),inset 0 0 60px rgba(0,170,255,.45);animation:micpulse 2.2s infinite}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:rgba(5,26,52,.95);border:1px solid var(--cyan);border-radius:13px;padding:12px 20px;box-shadow:0 0 30px rgba(0,190,255,.5);z-index:99;transition:.35s;font-size:13.5px}
+#toast.show{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(1,5,14,.72);backdrop-filter:blur(6px);display:none;place-items:center;z-index:80}
+.modal.on{display:grid}
+.modal .box{width:min(430px,92vw);padding:30px;border-radius:22px;text-align:center}
+.field{text-align:left;margin:13px 0}.field label{font-size:12px;color:var(--mut);display:block;margin-bottom:6px}
+.field input{width:100%;background:rgba(3,16,34,.85);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none}
+#floatBtn{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;z-index:70;background:radial-gradient(circle at 35% 30%,#5ee2ff,#145fe0 60%,#3b1a9e);border:2px solid var(--cyan);box-shadow:0 0 30px rgba(0,200,255,.75);font-size:24px;font-weight:900;color:#fff;display:none}
+#floatPanel{position:fixed;right:20px;bottom:92px;width:330px;z-index:70;padding:17px;border-radius:20px;display:none}
+#floatPanel.on{display:block}
+@media(max-width:1250px){.qa{grid-template-columns:repeat(3,1fr)}.bottom{grid-template-columns:1fr}#dash{grid-template-columns:1fr}.rightcol{flex-direction:row}.rightcol>*{flex:1}}
+@media(max-width:820px){aside{display:none}.qa{grid-template-columns:repeat(2,1fr)}.split,.kanban{grid-template-columns:1fr}.brand{min-width:0}.brand small{display:none}.online{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="stars"></canvas>
+<header>
+ <div class="brand"><div class="emblem">U</div><div><h1>ULTRON</h1><small>Think • Command • Achieve</small></div></div>
+ <div class="search"><span data-ic="search"></span><input id="globSearch" placeholder="Search anything... (Ctrl + K)" aria-label="Search"><span style="color:var(--cyan)">›</span></div>
+ <div class="hright">
+  <span class="online"><i></i>Online</span>
+  <button class="iconbtn" data-go="notifications" aria-label="Notifications"><span data-ic="bell"></span><span class="badge">3</span></button>
+  <button class="iconbtn" data-go="settings" aria-label="Settings"><span data-ic="gear"></span></button>
+  <button class="avatar" id="authBtn" aria-label="Account">H</button>
+  <div class="winbtns"><button aria-label="Minimize">—</button><button aria-label="Maximize">▢</button><button class="x" aria-label="Close">✕</button></div>
+ </div>
+</header>
+<div id="shell">
+ <aside id="sidebar"><nav id="nav"></nav>
+  <div class="sidefoot">
+   <div class="nav" style="cursor:default"><span class="avatar" style="width:28px;height:28px;font-size:12px">H</span><span class="lbl">Hussan<small style="display:block;color:var(--mut);font-size:10.5px">Free Plan • All Systems Online</small></span></div>
+   <button class="nav" id="collapseBtn"><span data-ic="collapse"></span><span class="lbl">Collapse Sidebar</span></button>
+  </div>
+ </aside>
+ <main id="main"></main>
+</div>
+<button id="floatBtn" aria-label="Floating assistant">U</button>
+<div id="floatPanel" class="glass"></div>
+<div class="modal" id="authModal"><div class="box glass">
+ <div class="emblem" style="font-size:52px;margin:0 auto">U</div><h2 style="letter-spacing:4px">ULTRON</h2>
+ <p style="color:var(--mut);margin-top:5px">Think • Command • Achieve</p>
+ <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+ <div class="field"><label>Password</label><input type="password" placeholder="••••••••"></div>
+ <div class="field"><label>Verification code (MFA)</label><input inputmode="numeric" placeholder="6-digit code"></div>
+ <button class="btn" style="width:100%" onclick="toast('Signed in — welcome back, Commander');closeAuth()">Sign In</button>
+ <button class="btn ghost" style="width:100%;margin-top:9px" onclick="toast('Windows Hello is ready on this device')">Use Windows Hello</button>
+ <p style="margin-top:13px;color:var(--mut);font-size:12.5px">New here? <a style="color:var(--cyan);cursor:pointer" onclick="toast('Account creation is free — no card needed')">Create account</a> • <a style="color:var(--mut);cursor:pointer" onclick="closeAuth()">Close</a></p>
+</div></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ICONS={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',chat:'M4 5h16v11H9l-5 4z',mic:'M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3',cmd:'M4 5h16v14H4zM7 9l3 3-3 3M13 15h4',bot:'M5 9h14v10H5zM12 9V4M8 14h.01M16 14h.01M9 17h6',cube:'M12 3l8 4v10l-8 4-8-4V7zM12 3v18M4 7l8 4 8-4',search:'M11 5a6 6 0 104 10l5 5M11 8v3l2 2',book:'M5 4h14v16H5zM9 4v16',monitor:'M3 5h18v11H3zM9 20h6M12 16v4',globe:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',folder:'M3 7h7l2 2h9v10H3z',code:'M8 7l-5 5 5 5M16 7l5 5-5 5',flow:'M5 5h5v5H5zM14 14h5v5h-5zM10 7h6a2 2 0 012 2v5M7 10v6a2 2 0 002 2h5',zap:'M13 2L4 14h6l-1 8 9-12h-6z',plug:'M9 3v6M15 3v6M6 9h12v3a6 6 0 01-12 0zM12 18v3',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',task:'M5 4h14v16H5zM9 12l2 2 4-5',brain:'M9 4a4 4 0 00-4 4c-2 1-2 5 0 6a4 4 0 004 4V4zM15 4a4 4 0 014 4c2 1 2 5 0 6a4 4 0 01-4 4V4z',hist:'M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2',bell:'M6 16v-5a6 6 0 0112 0v5l2 3H4zM10 21a2 2 0 004 0',pulse:'M3 12h4l3-7 4 14 3-7h4',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',key:'M14 10a5 5 0 10-4 8l1-2 2 2 2-2-2-2 1-1zM16 8l4-4',gear:'M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2',collapse:'M15 6l-6 6 6 6',send:'M4 12l16-8-5 16-3-7zM12 13l8-9',check:'M4 12l5 5L20 6',x:'M6 6l12 12M18 6L6 18',file:'M7 3h7l5 5v13H7zM14 3v5h5',db:'M5 5c0-1.7 3.1-3 7-3s7 1.3 7 3v14c0 1.7-3.1 3-7 3s-7-1.3-7-3zM5 5c0 1.7 3.1 3 7 3s7-1.3 7-3M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3',lock:'M6 11h12v10H6zM9 11V8a3 3 0 016 0v3',eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',play:'M7 4l13 8-13 8z',pause:'M7 4h4v16H7zM13 4h4v16h-4z',dl:'M12 3v12M6 10l6 6 6-6M4 21h16',refresh:'M20 12a8 8 0 11-2.3-5.6M20 3v5h-5',star:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',net:'M5 19a10 10 0 0114 0M8.5 15.5a5.5 5.5 0 017 0M12 19h.01'};
+const ic=(n,s=19)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]||ICONS.cube}"/></svg>`;
+$$('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic,18));
+const NAV=[['MAIN',[['home','Home','home'],['chat','AI Chat','chat'],['voice','Voice Assistant','mic'],['command','Command Center','cmd']]],
+['INTELLIGENCE',[['agents','AI Agents','bot'],['models','Model Center','cube'],['research','Research Studio','search'],['knowledge','Knowledge Base','book']]],
+['COMPUTER',[['computer','Computer Control','monitor'],['browser','ULTRON Browser','globe'],['files','File Manager','folder'],['dev','Developer Studio','code']]],
+['AUTOMATION',[['workflow','Workflow Builder','flow'],['automation','Automation Center','zap'],['integrations','Integrations','plug'],['schedules','Schedules','cal']]],
+['MANAGEMENT',[['projects','Projects & Tasks','task'],['memory','Memory Center','brain'],['history','Task History','hist'],['notifications','Notifications','bell']]],
+['SYSTEM',[['monitor','System Monitor','pulse'],['security','Security Center','shield'],['api','API & Free Usage','key'],['settings','Settings','gear']]]];
+let current='home';
+$('#nav').innerHTML=NAV.map(([sec,items])=>`<div class="sec">${sec}</div>`+items.map(([id,label,i])=>`<button class="nav" data-nav="${id}" title="${label}">${ic(i,18)}<span class="lbl">${label}</span></button>`).join('')).join('');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
+let activity=JSON.parse(localStorage.getItem('ultron_activity')||'null')||[['check','Research completed: AI Trends 2026','2 min ago','#2ee66b'],['code','Opened Visual Studio Code','3 min ago','#5ec8ff'],['cube','Created new project: ULTRON Nexus','5 min ago','#c792ea'],['zap','Ran system cleanup task','8 min ago','#f5c451']];
+function logAct(text,icon='zap',color='#00e5ff'){activity.unshift([icon,text,'just now',color]);activity=activity.slice(0,8);localStorage.setItem('ultron_activity',JSON.stringify(activity))}
+const ROUTES=[[/vs ?code|code|developer|build/i,'dev','Developer Studio'],[/research|search|find/i,'research','Research Studio'],[/project|task/i,'projects','Projects & Tasks'],[/system|pc|cpu|ram/i,'monitor','System Monitor'],[/browser|web|site/i,'browser','ULTRON Browser'],[/file|folder/i,'files','File Manager'],[/agent/i,'agents','AI Agents'],[/voice|listen/i,'voice','Voice Assistant'],[/automat|workflow/i,'automation','Automation Center'],[/setting/i,'settings','Settings'],[/chat|talk/i,'chat','AI Chat']];
+function runCommand(text){
+ if(!text.trim())return;
+ const hit=ROUTES.find(([r])=>r.test(text));
+ logAct('Command: '+text,'cmd');
+ if(hit){toast('ULTRON → opening '+hit[2]);go(hit[1])}
+ else{toast('ULTRON received: “'+text+'” — task queued in Command Center');go('command')}
+}
+function dashboard(){
+ return `<div id="dash">
+ <section class="hero"><div class="robot"></div><div class="ring"></div><div class="ring r2"></div><div class="shade"></div>
+  <div class="hero-in">
+   <h2>Hello, I'm <b>ULTRON</b></h2><p>Your Intelligent Digital Assistant</p><div class="tag">Think • Command • Achieve</div>
+   <canvas id="wave" width="860" height="88"></canvas>
+   <form class="cmd" id="cmdForm"><button type="button" class="iconbtn" id="cmdMic" aria-label="Voice input">${ic('mic',20)}</button>
+   <input id="cmdInput" placeholder="What would you like to do today?" aria-label="Command">
+   <button class="send" aria-label="Send">${ic('send',19)}</button></form>
+   <div class="chips">${['Open VS Code','Research AI','Create Project','System Info','More'].map(c=>`<button class="chip" data-chip="${c}">${c==='Open VS Code'?ic('code',13):c==='Research AI'?ic('search',13):c==='Create Project'?ic('cube',13):c==='System Info'?ic('pulse',13):''} ${c}</button>`).join('')}</div>
+  </div></section>
+ <div class="rightcol">
+  <section class="glass sys"><h3>${ic('pulse',17)} System Status <span class="pill">All Systems Online</span></h3>
+   <div class="gauges">
+    <div class="gauge"><div class="ring2" id="gCpu" style="--c:#00e5ff;--v:68"><b>68%</b></div><span>CPU</span></div>
+    <div class="gauge"><div class="ring2" id="gRam" style="--c:#f5c451;--v:72"><b>72%</b></div><span>RAM</span></div>
+    <div class="gauge"><div class="ring2" id="gGpu" style="--c:#c792ea;--v:45"><b>45°C</b></div><span>GPU</span></div>
+   </div>
+   <div class="net">${ic('net',16)} <b>Network</b> <span class="up">↑ <span id="upSp">2.4</span> MB/s</span> <span class="dn">↓ <span id="dnSp">1.8</span> MB/s</span></div>
+   <canvas id="netchart" width="560" height="88"></canvas></section>
+  <section class="glass voice" id="voicePanel"><button class="x" id="voiceX" aria-label="Minimize voice panel">${ic('x',15)}</button>
+   <button class="micwrap" id="micBtn" aria-label="Talk to ULTRON">${ic('mic',46)}</button>
+   <canvas id="vwave" width="520" height="60"></canvas>
+   <h4 id="voiceState">Listening...</h4><p>“Hey ULTRON”</p></section>
+ </div></div>
+ <div class="secbar"><span class="bolt">${ic('zap',19)}</span> Quick Actions <a data-go="command">View All →</a></div>
+ <div class="qa">${[['chat','AI Chat','Talk with ULTRON','chat'],['monitor','Computer Control','Control Your PC','computer'],['globe','Web Browser','Browse Smarter','browser'],['code','Developer Studio','Code & Build','dev'],['gear','Automation','Automate Tasks','automation'],['search','Research','Explore & Learn','research']].map(([i,t,d,g])=>`<button class="glass qcard" data-go="${g}"><span class="arr">›</span><span class="ic">${ic(i,27)}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+ <div class="bottom">
+  <section class="glass panel"><h3>${ic('clock',16)} Recent Activity <a data-go="history">View All →</a></h3>
+   ${activity.slice(0,4).map(([i,t,time,c])=>`<div class="row"><span class="dot" style="color:${c}">${ic(i,15)}</span>${t}<time>${time}</time></div>`).join('')}</section>
+  <section class="glass panel"><h3>${ic('bot',16)} AI Agents <a data-go="agents">Manage →</a></h3>
+   <div class="agents">${[['Research','Ready','#00e5ff',''],['Coding','Ready','#c792ea',''],['Automation','Running...','#f5c451','run'],['Security','Active','#2ee66b','']].map(([n,s,c,cl])=>`<div class="agent"><div class="face" style="--c:${c}">${ic('bot',24)}</div><b>${n}</b><span class="${cl}">${s}</span></div>`).join('')}</div></section>
+  <section class="glass panel"><h3>${ic('task',16)} Upcoming Tasks <a data-go="projects">View All →</a></h3>
+   ${[['Complete YouTube research','Today • 5 PM'],['Update project roadmap','Today • 7 PM'],['Backup important files','Tomorrow • 9 AM']].map(([t,time],i)=>`<div class="row task"><input type="checkbox" id="tk${i}"><label for="tk${i}">${t}</label><time>${time}</time></div>`).join('')}</section>
+ </div>
+ <footer><div class="platform">✦ ULTRON • Think • Command • Achieve ✦</div>
+ <div class="clock"><b id="clockT"></b><span id="clockD"></span></div></footer>`;
+}
+const card=(i,t,d,meta='')=>`<div class="glass card"><div class="ic">${ic(i,22)}</div><b>${t}</b><p>${d}</p>${meta?`<div class="meta">${meta}</div>`:''}</div>`;
+const tag=(t,c='')=>`<span class="tag2 ${c}">${t}</span>`;
+const bar=v=>`<div class="bar"><i style="width:${v}%"></i></div>`;
+const sw=(on=true)=>`<button class="switch ${on?'on':''}" aria-label="Toggle" onclick="this.classList.toggle('on');toast('Setting saved')"></button>`;
+const head=(t,d)=>`<div class="shead"><h2>${t}</h2><p>${d}</p></div>`;
+const SCREENS={
+chat:{t:'AI <b>Chat</b>',d:'Talk with ULTRON — code, files, voice and sources in one conversation.',html:()=>`<div class="split">
+ <div class="glass panel"><h3>Conversations</h3>${[['AI Trends 2026 research','2 min ago'],['ULTRON Nexus plan','1 hr ago'],['YouTube script ideas','Yesterday'],['Laptop speed fix','Yesterday']].map(([a,b],i)=>`<button class="listitem ${i?'':'on'}">${ic('chat',17)}<span>${a}<small>${b}</small></span></button>`).join('')}
+ <button class="btn" style="width:100%;margin-top:10px" onclick="toast('New conversation started')">+ New Chat</button>
+ <div class="row" style="margin-top:8px"><span>Model</span><select style="margin-left:auto;background:#06203f;border:1px solid var(--line);border-radius:8px;padding:5px"><option>ULTRON Auto (Free)</option><option>DeepSeek</option><option>Qwen</option><option>Local Model</option></select></div></div>
+ <div class="glass chatbox"><div class="msgs" id="msgs">
+  <div class="msg ai"><div class="who">ULTRON</div>Hello Commander. I can research, code, automate and control this PC. What shall we build today?</div>
+  <div class="msg me">Research AI trends 2026 and summarize</div>
+  <div class="msg ai"><div class="who">ULTRON</div>Done — 12 sources checked. Agents, local models and voice interfaces lead 2026. Full report saved to Knowledge Base.<div style="margin-top:8px;display:flex;gap:7px">${tag('12 sources')}${tag('Verified','g')}<button class="tag2" onclick="toast('Copied')">Copy</button><button class="tag2" onclick="toast('Regenerating…')">Regenerate</button></div></div>
+ </div><form class="composer" id="chatForm"><button type="button" class="iconbtn" onclick="toast('Attach a file — ULTRON reads docs, images and code')">${ic('file',19)}</button>
+ <input id="chatInput" placeholder="Message ULTRON…" aria-label="Message">
+ <button type="button" class="iconbtn" onclick="startVoice()">${ic('mic',19)}</button>
+ <button class="btn">Send</button></form></div></div>`},
+voice:{t:'Voice <b>Assistant</b>',d:'Say “Hey ULTRON” — hands-free command, listening, thinking and speaking states.',html:()=>`<div class="split" style="grid-template-columns:1fr 340px">
+ <div class="glass panel" style="text-align:center;padding:28px"><div class="bigcore"><button id="bigMic" aria-label="Talk">${ic('mic',74)}</button></div>
+ <h3 style="justify-content:center" id="vState2">Listening...</h3><p style="color:var(--mut);margin-top:5px">“Hey ULTRON”</p>
+ <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap">${['Idle','Listening','Processing','Speaking','Executing'].map(s=>`<button class="chip" onclick="setVoiceState('${s}')">${s}</button>`).join('')}</div>
+ <div class="row" style="text-align:left;margin-top:18px"><span class="dot">${ic('mic',15)}</span><span><small style="color:var(--mut)">You said</small><br>“Open my YouTube research project”</span></div>
+ <div class="row" style="text-align:left"><span class="dot">${ic('bot',15)}</span><span><small style="color:var(--mut)">ULTRON</small><br>Opening Projects & Tasks — YouTube research is due today at 5 PM.</span></div></div>
+ <div class="glass panel"><h3>Voice Settings</h3>
+ ${[['Wake word “Hey ULTRON”',1],['Natural human voice',1],['Urdu / Hindi replies',1],['Push-to-talk only',0]].map(([l,on])=>`<div class="row"><span>${l}</span><span style="margin-left:auto">${sw(!!on)}</span></div>`).join('')}
+ <div class="field"><label>Microphone</label><input value="Default — Laptop Mic" readonly></div>
+ <div class="field"><label>Voice speed</label><input type="range" min="70" max="130" value="100" style="width:100%;accent-color:var(--cyan)"></div></div></div>`},
+command:{t:'Command <b>Center</b>',d:'Give one command — ULTRON plans the steps, asks approval where needed, and executes.',html:()=>`
+ <form class="cmd" id="cmdForm2" style="width:100%;max-width:none;margin-bottom:13px"><span style="color:var(--cyan)">${ic('cmd',19)}</span><input id="cmdInput2" placeholder="Command ULTRON… e.g. Research AI and make a report"><button class="send">${ic('send',18)}</button></form>
+ <div class="split"><div class="glass panel"><h3>Execution Timeline</h3>
+ ${[['Understand command','done'],['Plan 5 steps','done'],['Research 12 sources','running'],['Build report','waiting'],['Save to Knowledge Base','waiting']].map(([s,st],i)=>`<div class="row"><span class="dot" style="color:${st==='done'?'#2ee66b':st==='running'?'#f5c451':'#7fa3c8'}">${ic(st==='done'?'check':st==='running'?'refresh':'clock',15)}</span>${s}<time>${st}</time></div>`).join('')}
+ ${bar(58)}<div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" onclick="toast('Paused — resume anytime')">${ic('pause',14)} Pause</button><button class="btn ghost" onclick="toast('Resumed')">Resume</button><button class="btn danger" onclick="toast('Task cancelled')">Cancel</button></div></div>
+ <div><div class="glass panel" style="margin-bottom:12px"><h3>Approval Request</h3><p style="color:var(--mut);margin:8px 0">ULTRON wants to open Visual Studio Code and create folder <code>ULTRON-Nexus</code>.</p>
+ <div style="display:flex;gap:8px"><button class="btn" onclick="toast('Approved — executing');logAct('Approved: open VS Code','check','#2ee66b')">Approve</button><button class="btn ghost" onclick="toast('Denied — nothing was changed')">Deny</button></div></div>
+ <div class="glass panel"><h3>Execution Log</h3><div class="code" style="margin-top:10px"><span class="c">[16:28:04]</span> command received
+<span class="c">[16:28:05]</span> plan ready — 5 steps
+<span class="c">[16:28:09]</span> research agent running…
+<span class="c">[16:28:21]</span> 12 sources verified</div></div></div></div>`},
+agents:{t:'AI <b>Agents</b>',d:'Seven specialist agents. Delegate a task and ULTRON routes it to the right one.',html:()=>`<div class="grid">${[['search','Research Agent','Web research, fact-checking and reports.','Ready','g'],['code','Coding Agent','Writes, reviews and debugs code.','Ready','g'],['globe','Browser Agent','Browses, compares and fills forms.','Idle',''],['eye','Vision Agent','Reads screenshots and screens.','Ready','g'],['folder','File Agent','Organizes drives and documents.','Idle',''],['zap','Automation Agent','Runs workflows on schedule.','Running','y'],['shield','Security Agent','Watches permissions and alerts.','Active','g']].map(([i,n,d,s,c])=>card(i,n,d,tag(s,c)+`<button class="btn ghost" style="margin-left:auto;padding:5px 12px" onclick="toast('${n} — task box opened in Command Center');go('command')">Delegate</button>`)).join('')}</div>`},
+models:{t:'Model <b>Center</b>',d:'Free models only. ULTRON auto-routes each task to the best available free model — no paid upgrade, ever.',html:()=>`<div class="grid">${[['cube','ULTRON Auto Router','Picks the best free model per task automatically.','Active','g',92],['chat','DeepSeek','Strong reasoning and coding.','Free','g',78],['chat','Qwen','Fast chat, Urdu + English.','Free','g',84],['brain','Local Model (Ollama)','Runs on this laptop. Truly unlimited, offline.','Offline-ready','v',100],['search','Research Model','Long documents and citations.','Free','g',66],['mic','Voice Model','Speech to text + natural voice.','Free','g',88]].map(([i,n,d,s,c,q])=>card(i,n,d,tag(s,c)+`<span style="color:var(--mut)">quota ${q}%</span>`)+`<div style="margin:-6px 16px 14px">${bar(q)}</div>`).join('')}</div>
+ <div class="glass panel" style="margin-top:12px"><h3>Automatic Routing</h3><div class="row"><span>Route tasks to best free model</span><span style="margin-left:auto">${sw(1)}</span></div><div class="row"><span>Fall back to local model when quota ends</span><span style="margin-left:auto">${sw(1)}</span></div></div>`},
+research:{t:'Research <b>Studio</b>',d:'Deep research with sources, fact verification and comparison — every claim cited.',html:()=>`
+ <form class="cmd" id="resForm" style="width:100%;max-width:none;margin-bottom:13px"><span style="color:var(--cyan)">${ic('search',18)}</span><input id="resInput" placeholder="Research anything…"><button class="send">${ic('send',18)}</button></form>
+ <div class="split"><div class="glass panel"><h3>Progress</h3>${[['Search 40+ sources',100],['Read & extract facts',82],['Verify claims',64],['Write report',30]].map(([s,v])=>`<div style="margin:11px 0"><div style="display:flex"><span>${s}</span><span style="margin-left:auto;color:var(--mut)">${v}%</span></div>${bar(v)}</div>`).join('')}
+ <button class="btn" style="margin-top:8px" onclick="toast('Report saved to Knowledge Base');logAct('Research report saved','book')">Generate Report</button></div>
+ <div class="glass panel"><h3>Sources & Verification</h3>
+ ${[['AI Trends 2026 — industry report','Verified','g'],['Agent frameworks compared','Verified','g'],['Local models benchmark','Checking','y'],['Voice interface study','Verified','g']].map(([s,v,c])=>`<div class="row"><span class="dot">${ic('file',15)}</span>${s}<span style="margin-left:auto">${tag(v,c)}</span></div>`).join('')}</div></div>`},
+knowledge:{t:'Knowledge <b>Base</b>',d:'Documents, notes and saved research — searchable, tagged, connected.',html:()=>`<div class="grid">${[['book','AI Trends 2026','Research report • 12 sources','Research'],['file','ULTRON Nexus Plan','Project notes • updated today','Projects'],['file','YouTube Script Formula','Hook, 3 Ps, open loop, payoff','Creator'],['db','Channel Locks','Style, voice and thumbnail locks','Creator'],['star','Free AI Tools List','Fully free + unlimited only','Tools'],['brain','Personal Memory','Preferences ULTRON remembers','Memory']].map(([i,n,d,t])=>card(i,n,d,tag(t)+`<button class="btn ghost" style="margin-left:auto;padding:5px 12px" onclick="toast('Opening: ${n}')">Open</button>`)).join('')}</div>`},
+computer:{t:'Computer <b>Control</b>',d:'ULTRON sees the screen, opens apps and operates this PC — only with your permission.',html:()=>`<div class="split" style="grid-template-columns:1.5fr 1fr">
+ <div class="glass panel"><h3>Live Desktop Preview</h3><div style="margin-top:11px;border-radius:14px;overflow:hidden;border:1px solid var(--line2)"><img src="assets/hero.jpg" alt="Desktop preview" style="width:100%;display:block"></div>
+ <div class="row"><span class="dot">${ic('monitor',15)}</span>Active app: <b>&nbsp;Visual Studio Code</b><time>Window 1648×928</time></div></div>
+ <div><div class="glass panel" style="margin-bottom:12px"><h3>Launch App</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:11px">${['VS Code','Chrome','File Explorer','Terminal','YouTube'].map(a=>`<button class="chip" onclick="toast('Opening ${a}…');logAct('Opened ${a}','monitor')">${a}</button>`).join('')}</div></div>
+ <div class="glass panel"><h3>Permissions</h3>${[['Mouse & keyboard control',1],['Ask before deleting files',1],['Ask before sending anything',1]].map(([l,on])=>`<div class="row"><span>${l}</span><span style="margin-left:auto">${sw(!!on)}</span></div>`).join('')}
+ <button class="btn danger" style="width:100%;margin-top:12px" onclick="toast('EMERGENCY STOP — all control halted')">■ Emergency Stop</button></div></div></div>`},
+browser:{t:'ULTRON <b>Browser</b>',d:'Chromium browsing with an AI side panel — summarize, compare, research any page.',html:()=>`<div class="glass panel" style="padding:0;overflow:hidden">
+ <div style="display:flex;gap:7px;padding:11px 13px;border-bottom:1px solid var(--line2);align-items:center;flex-wrap:wrap">
+ ${['AI Trends 2026','YouTube','GitHub'].map((t,i)=>`<button class="chip" style="${i?'':'background:rgba(0,150,255,.3)'}">${t} ✕</button>`).join('')}<button class="chip" onclick="toast('New tab')">+</button></div>
+ <form class="composer" id="urlForm" style="border:none"><button type="button" class="iconbtn">‹</button><button type="button" class="iconbtn">›</button><button type="button" class="iconbtn">${ic('refresh',16)}</button>
+ <input id="urlInput" value="https://example.com/ai-trends-2026" aria-label="Address"><button class="btn">Go</button></form>
+ <div class="split" style="grid-template-columns:1fr 300px;padding:0 13px 13px">
+ <div style="border-radius:14px;overflow:hidden;border:1px solid var(--line2)"><img src="assets/bg.jpg" alt="Web page preview" style="width:100%;display:block"></div>
+ <div><h3 style="margin-bottom:9px">${ic('bot',16)} AI Side Panel</h3>
+ <p style="color:var(--mut);line-height:1.6;font-size:13px">This page covers agent frameworks, local models and voice interfaces. 3 claims verified, 1 needs checking.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" onclick="toast('Summary saved to Knowledge Base')">Summarize</button><button class="btn ghost" onclick="go('research')">Deep Research</button><button class="btn ghost" onclick="toast('Bookmarked')">Bookmark</button></div>
+ <div class="row" style="margin-top:10px"><span class="dot">${ic('dl',15)}</span>Downloads<time>2 files</time></div></div></div></div>`},
+files:{t:'File <b>Manager</b>',d:'Drives, folders and document intelligence — organize, dedupe, find anything.',html:()=>`<div class="split"><div class="glass panel"><h3>Drives</h3>
+ ${[['Local Disk (C:)','118 GB free of 256 GB',54],['ULTRON Vault','Encrypted • 4.2 GB',18],['Google Drive','Connected',37]].map(([n,d,v])=>`<div style="margin:12px 0"><b>${n}</b><div style="color:var(--mut);font-size:12px">${d}</div>${bar(v)}</div>`).join('')}</div>
+ <div class="glass panel"><h3>Folders <a onclick="toast('Grid / list view toggled')">Grid ⇄ List</a></h3>
+ ${[['Projects','ULTRON Nexus, channels, videos','folder'],['Documents','Resume, reports, scripts','file'],['Downloads','Installers and media','dl'],['Duplicates found','14 files • 380 MB reclaimable','copy']].map(([n,d,i])=>`<div class="row"><span class="dot">${ic(i==='copy'?'file':i,15)}</span><span><b>${n}</b><br><small style="color:var(--mut)">${d}</small></span><button class="btn ghost" style="margin-left:auto;padding:5px 12px" onclick="toast('${n} — ULTRON is organizing…')">Open</button></div>`).join('')}</div></div>`},
+dev:{t:'Developer <b>Studio</b>',d:'Code editor, terminal, debugging, Git and an AI coding partner.',html:()=>`<div class="split" style="grid-template-columns:220px 1fr">
+ <div class="glass panel"><h3>ULTRON-Nexus</h3>${['src/main.js','src/agents.js','src/voice.js','index.html','README.md'].map((f,i)=>`<button class="listitem ${i?'':'on'}">${ic('file',15)}<span>${f}</span></button>`).join('')}
+ <div class="row" style="margin-top:8px"><span class="dot">${ic('flow',15)}</span>Git: main<time>3 changes</time></div></div>
+ <div><div class="code"><span class="c">// ULTRON Nexus — agent core</span>
+<span class="k">import</span> { Agent } <span class="k">from</span> <span class="s">"./agents.js"</span>;
+
+<span class="k">const</span> ultron = <span class="k">new</span> <span class="f">Agent</span>({
+  name: <span class="s">"ULTRON"</span>,
+  motto: <span class="s">"Think • Command • Achieve"</span>,
+  voice: <span class="s">"Hey ULTRON"</span>,
+});
+
+<span class="k">await</span> ultron.<span class="f">command</span>(<span class="s">"Research AI trends 2026"</span>);</div>
+ <div class="glass panel" style="margin-top:12px"><h3>Terminal</h3><div class="code" style="margin-top:9px">$ npm run build
+<span class="s">✓ built in 1.84s — 0 errors</span>
+$ ultron status
+<span class="s">✓ 7 agents ready • all systems online</span></div>
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" onclick="toast('Building… ✓ 0 errors');logAct('Build succeeded','code','#2ee66b')">${ic('play',14)} Build & Run</button><button class="btn ghost" onclick="toast('AI review: no issues found')">AI Code Review</button><button class="btn ghost" onclick="toast('Committed to Git (main)')">Git Commit</button></div></div></div></div>`},
+workflow:{t:'Workflow <b>Builder</b>',d:'Drag, connect, automate — AI agents and integrations as visual nodes.',html:()=>`<div class="nodes">
+ <svg style="position:absolute;inset:0;width:100%;height:100%"><path d="M210 90 C 320 90, 320 90, 420 90" stroke="#00e5ff" fill="none" stroke-width="2"/><path d="M580 90 C 680 90, 680 210, 770 210" stroke="#9d6bff" fill="none" stroke-width="2"/><path d="M210 250 C 330 250, 560 250, 770 240" stroke="rgba(0,200,255,.5)" fill="none" stroke-width="2" stroke-dasharray="6 6"/></svg>
+ <div class="node" style="left:36px;top:52px"><b>⏰ Schedule</b><span>Daily • 4:00 PM PKT</span></div>
+ <div class="node" style="left:420px;top:52px;border-color:var(--violet)"><b>🤖 Research Agent</b><span>Find viral tech topic</span></div>
+ <div class="node" style="left:770px;top:172px"><b>📤 Publish</b><span>Instagram + Facebook</span></div>
+ <div class="node" style="left:36px;top:212px"><b>🎙 Voice (Bunty)</b><span>Urdu narration</span></div>
+ </div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" onclick="toast('Workflow running…');logAct('Workflow executed','flow')">${ic('play',14)} Run</button><button class="btn ghost" onclick="toast('Test passed — all nodes OK')">Test</button><button class="btn ghost" onclick="toast('Node added — drag to connect')">+ Add Node</button></div>`},
+automation:{t:'Automation <b>Center</b>',d:'Active workflows, schedules and history — ULTRON works while you rest.',html:()=>`<div class="grid">${[['zap','Daily Reel System','Research 4 PM → build → post 6 PM PKT.','Active','g'],['cal','Logo Series','One logo daily, 7:00 AM PKT.','Active','g'],['bell','Gmail Catchup','Important mail summary, 9:30 AM.','Active','g'],['db','Nightly Backup','Important files, tomorrow 9 AM.','Scheduled','y'],['check','Cleanup Task','Ran 8 min ago — 380 MB freed.','Completed','g'],['x','Old Workflow','Failed once — needs review.','Failed','']].map(([i,n,d,s,c])=>card(i,n,d,tag(s,c)+`<button class="btn ghost" style="margin-left:auto;padding:5px 12px" onclick="toast('${n} — opened')">Manage</button>`)).join('')}</div>`},
+integrations:{t:'<b>Integrations</b>',d:'Connected services with free access status and permission controls.',html:()=>`<div class="grid">${[['play','YouTube','Channels, research, uploads.','Connected','g'],['chat','Instagram','@skywarearena posting.','Connected','g'],['globe','Facebook','Pages and reels.','Connected','g'],['folder','Google Drive','Files and backups.','Connected','g'],['bell','Gmail','Daily catchup summaries.','Connected','g'],['code','GitHub','Hunter70707 repositories.','Connected','g'],['mic','ElevenLabs','Bunty voice for reels.','Free tier','y'],['plug','More Services','Add any free API service.','Free','v']].map(([i,n,d,s,c])=>card(i,n,d,tag(s,c)+`<span style="margin-left:auto">${sw(c==='g')}</span>`)).join('')}</div>`},
+schedules:{t:'<b>Schedules</b>',d:'Everything ULTRON runs on time — daily, weekly, once.',html:()=>`<div class="glass panel"><table><tr><th>JOB</th><th>WHEN</th><th>STATUS</th><th></th></tr>
+ ${[['Daily tech research + reel build','Daily • 4:00 PM PKT','Active'],['Post reel (Instagram → Facebook)','Daily • 6:00 PM PKT','Active'],['Logo of the day','Daily • 7:00 AM PKT','Active'],['Gmail catchup','Daily • 9:30 AM PKT','Active'],['Backup important files','Tomorrow • 9:00 AM','Scheduled']].map(([j,w,s])=>`<tr><td>${j}</td><td>${w}</td><td>${tag(s,'g')}</td><td>${sw(1)}</td></tr>`).join('')}</table></div>`},
+projects:{t:'Projects <b>& Tasks</b>',d:'Kanban, priorities and progress across every channel and build.',html:()=>`<div class="kanban">
+ ${[['To Do',[['Complete YouTube research','Today • 5 PM • High'],['Backup important files','Tomorrow • 9 AM']]],['In Progress',[['ULTRON Nexus UI','This screen • 80%'],['Update project roadmap','Today • 7 PM']]],['Done',[['Research: AI Trends 2026','12 sources'],['System cleanup','380 MB freed']]]].map(([col,tasks])=>`<div class="glass kcol"><h4>${col} <span style="color:var(--mut)">(${tasks.length})</span></h4>${tasks.map(([t,d])=>`<div class="ktask"><b>${t}</b><small>${d}</small></div>`).join('')}<button class="chip" onclick="toast('Task added to ${col}')">+ Add</button></div>`).join('')}</div>`},
+memory:{t:'Memory <b>Center</b>',d:'What ULTRON remembers — preferences, locks and project knowledge. You control all of it.',html:()=>`<div class="glass panel">
+ ${[['Free tools only','Fully free + unlimited. No freemium, credits or trials.'],['Channel locks','EraCompressed, Skyware Arena, horror — style, voice, thumbnail.'],['Daily system','Research 4 PM, post 6 PM PKT, no stories.'],['Language','Reply in the language just used — English / Roman Urdu.'],['Script formula','Hook 3–5s, 3 Ps, open loop, payoff, one-action CTA.']].map(([t,d])=>`<div class="row"><span class="dot">${ic('brain',15)}</span><span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span><span style="margin-left:auto;display:flex;gap:7px"><button class="btn ghost" style="padding:5px 11px" onclick="toast('Editing memory: ${t}')">Edit</button><button class="btn ghost" style="padding:5px 11px" onclick="toast('Memory deleted: ${t}')">Delete</button></span></div>`).join('')}</div>`},
+history:{t:'Task <b>History</b>',d:'Every execution — completed, failed, cancelled — with reports and logs.',html:()=>`<div class="glass panel"><table><tr><th>TASK</th><th>WHEN</th><th>RESULT</th></tr>
+ ${activity.map(([i,t,time])=>`<tr><td>${t}</td><td>${time}</td><td>${tag('Completed','g')}</td></tr>`).join('')}
+ <tr><td>Old workflow run</td><td>Yesterday</td><td>${tag('Failed','y')}</td></tr></table></div>`},
+notifications:{t:'<b>Notifications</b>',d:'Security, agents, approvals and system alerts.',html:()=>`<div class="glass panel">
+ ${[['shield','Security','New sign-in verified on this device.','10 min ago','#2ee66b'],['bot','Agent update','Automation Agent finished the daily build.','32 min ago','#00e5ff'],['check','Approval needed','Open VS Code + create ULTRON-Nexus folder.','1 hr ago','#f5c451'],['key','Provider alert','Free quota at 66% — local fallback ready.','2 hr ago','#c792ea']].map(([i,t,d,time,c])=>`<div class="row"><span class="dot" style="color:${c}">${ic(i,15)}</span><span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span><time>${time}</time></div>`).join('')}</div>`},
+monitor:{t:'System <b>Monitor</b>',d:'Live CPU, RAM, GPU, storage, network and battery.',html:()=>`<div class="grid">
+ ${[['pulse','CPU','68% • i7-11850H',68],['db','RAM','72% • 16 GB',72],['zap','GPU','45°C',45],['folder','Storage','138 GB used of 256 GB',54],['net','Network','↑ 2.4 MB/s • ↓ 1.8 MB/s',40],['star','Battery','29,260 mWh full charge',81]].map(([i,n,d,v])=>card(i,n,d)+`<div style="margin:-6px 16px 14px">${bar(v)}</div>`).join('')}</div>
+ <div class="glass panel" style="margin-top:12px"><h3>Running Processes</h3><table><tr><th>PROCESS</th><th>CPU</th><th>RAM</th></tr>
+ ${[['ULTRON Core','4%','310 MB'],['Chrome','11%','1.2 GB'],['VS Code','7%','860 MB'],['FFmpeg render','23%','2.1 GB']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`},
+security:{t:'Security <b>Center</b>',d:'Sessions, API vault, agent permissions and audit logs.',html:()=>`<div class="grid">
+ ${card('shield','Security Status','All systems protected. No alerts.',tag('Protected','g'))}
+ ${card('lock','API Vault','Keys stored encrypted — never in chat.',tag('Encrypted','g'))}
+ ${card('eye','Active Sessions','This device only. Windows Hello on.',tag('1 session'))}
+ ${card('bot','Agent Permissions','Agents ask before deleting or sending.',tag('Ask-first','y'))}</div>
+ <div class="glass panel" style="margin-top:12px"><h3>Audit Log</h3>
+ ${[['Sign-in verified (Windows Hello)','10 min ago'],['Approval granted: open VS Code','1 hr ago'],['Secrets scan: clean','Today']].map(([t,time])=>`<div class="row"><span class="dot">${ic('check',15)}</span>${t}<time>${time}</time></div>`).join('')}
+ <button class="btn danger" style="margin-top:12px" onclick="toast('Lockdown armed — ULTRON will ask before every action')">Emergency Lockdown</button></div>`},
+api:{t:'API & <b>Free Usage</b>',d:'Connected providers, free quotas and rate limits. No paid upgrade interface — by design.',html:()=>`<div class="glass panel"><table><tr><th>PROVIDER</th><th>PLAN</th><th>QUOTA LEFT</th><th>HEALTH</th></tr>
+ ${[['DeepSeek','Free','78%','Online'],['Qwen','Free','84%','Online'],['Local (Ollama)','Unlimited','∞','Offline-ready'],['ElevenLabs','Free tier','88%','Online'],['vidIQ','Free','Resets Jan 1','Limited']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${tag(r[3],r[3]==='Online'?'g':'y')}</td></tr>`).join('')}</table></div>`},
+settings:{t:'<b>Settings</b>',d:'General, appearance, voice, AI, privacy and automation permissions.',html:()=>`<div class="split"><div class="glass panel">
+ ${['General','Appearance','Voice','AI Preferences','Privacy','Automation','Security','Account'].map((s,i)=>`<button class="listitem ${i?'':'on'}">${ic('gear',15)}<span>${s}</span></button>`).join('')}</div>
+ <div class="glass panel"><h3>General</h3>
+ ${[['Start ULTRON with Windows',1],['Wake word “Hey ULTRON”',1],['Floating assistant button',1],['Reduced motion',0],['Ask before every automation',0]].map(([l,on])=>`<div class="row"><span>${l}</span><span style="margin-left:auto">${sw(!!on)}</span></div>`).join('')}
+ <div class="field"><label>Theme</label><input value="Obsidian Command (locked reference look)" readonly></div>
+ <div class="field"><label>Language</label><input value="English / Roman Urdu (auto)" readonly></div></div></div>`}
+};
+function go(id){
+ current=id;
+ $$('.nav[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===id));
+ const main=$('#main');
+ if(id==='home'){main.innerHTML=dashboard();bindDash()}
+ else{const s=SCREENS[id];main.innerHTML=`<section class="screen on">${head(s.t,s.d)}${s.html()}</section>`;bindScreen(id)}
+ main.scrollTop=0;
+ $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+function bindScreen(id){
+ if(id==='chat'){$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;
+  $('#msgs').insertAdjacentHTML('beforeend',`<div class="msg me">${v.replace(/</g,'&lt;')}</div>`);
+  $('#chatInput').value='';$('#msgs').scrollTop=1e6;
+  setTimeout(()=>{$('#msgs').insertAdjacentHTML('beforeend',`<div class="msg ai"><div class="who">ULTRON</div>Understood, Commander. I've queued that in the Command Center and will report back with sources. Anything else?</div>`);$('#msgs').scrollTop=1e6;logAct('AI Chat: '+v.slice(0,42),'chat')},650)}}
+ if(id==='command'){$('#cmdForm2').onsubmit=e=>{e.preventDefault();runCommand($('#cmdInput2').value)}}
+ if(id==='research'){$('#resForm').onsubmit=e=>{e.preventDefault();const v=$('#resInput').value.trim();if(!v)return;toast('Researching: '+v);logAct('Research: '+v,'search')}}
+ if(id==='browser'){$('#urlForm').onsubmit=e=>{e.preventDefault();toast('Loading '+$('#urlInput').value)}}
+ if(id==='voice'){$('#bigMic').onclick=startVoice}
+}
+function bindDash(){
+ $('#cmdForm').onsubmit=e=>{e.preventDefault();runCommand($('#cmdInput').value)};
+ $$('[data-chip]').forEach(c=>c.onclick=()=>{const v=c.dataset.chip;if(v==='More')go('command');else runCommand(v)});
+ $('#cmdMic').onclick=startVoice;$('#micBtn').onclick=startVoice;
+ $('#voiceX').onclick=()=>{$('#voicePanel').style.display='none';$('#floatBtn').style.display='block';toast('Voice panel minimized — floating assistant is on')};
+ $$('.task input').forEach(t=>t.onchange=()=>{t.closest('.task').classList.toggle('done',t.checked);if(t.checked)toast('Task completed ✓')});
+ drawWave($('#wave'));drawWave($('#vwave'),true);drawNet();
+ tickClock();
+}
+function setVoiceState(s){const a=$('#vState2'),b=$('#voiceState');if(a)a.textContent=s+'...';if(b)b.textContent=s+'...';toast('Voice state: '+s)}
+function startVoice(){
+ const panel=$('#voicePanel');if(panel)panel.classList.add('listening');
+ const st=$('#voiceState');if(st)st.textContent='Listening...';
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){const r=new SR();r.lang='en-US';r.interimResults=false;
+  r.onresult=e=>{const txt=e.results[0][0].transcript;toast('Heard: “'+txt+'”');if(panel)panel.classList.remove('listening');runCommand(txt)};
+  r.onerror=()=>{if(panel)panel.classList.remove('listening');toast('Mic not available here — type the command instead')};
+  try{r.start();toast('Listening… speak now')}catch(e){toast('Mic busy — try again')}
+ }else{setTimeout(()=>{if(panel)panel.classList.remove('listening');toast('Voice needs Chrome/Edge mic — type the command instead');const i=$('#cmdInput');if(i)i.focus()},1600)}
+}
+/* animated waveforms + charts */
+let t0=0;
+function drawWave(cv,small){
+ if(!cv)return;const ctx=cv.getContext('2d');
+ (function anim(){if(!document.body.contains(cv))return;t0+=.06;ctx.clearRect(0,0,cv.width,cv.height);
+  const bars=small?42:64,bw=cv.width/bars;
+  for(let i=0;i<bars;i++){const env=Math.sin(i/bars*Math.PI);const h=(Math.abs(Math.sin(t0*2+i*.55))*.75+.18)*cv.height*env;
+   const g=ctx.createLinearGradient(0,cv.height/2-h/2,0,cv.height/2+h/2);g.addColorStop(0,'#7fe9ff');g.addColorStop(1,'#1463e0');
+   ctx.fillStyle=g;ctx.shadowColor='rgba(0,200,255,.8)';ctx.shadowBlur=8;
+   ctx.fillRect(i*bw+bw*.28,cv.height/2-h/2,bw*.44,h)}
+  requestAnimationFrame(anim)})();
+}
+function drawNet(){const cv=$('#netchart');if(!cv)return;const ctx=cv.getContext('2d');let pts=Array.from({length:44},()=>.3+Math.random()*.55);
+ (function anim(){if(!document.body.contains(cv))return;pts.push(.25+Math.random()*.65);pts.shift();
+  ctx.clearRect(0,0,cv.width,cv.height);ctx.beginPath();
+  pts.forEach((p,i)=>{const x=i/(pts.length-1)*cv.width,y=cv.height-p*cv.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+  ctx.strokeStyle='#00c8ff';ctx.lineWidth=2.4;ctx.shadowColor='rgba(0,200,255,.9)';ctx.shadowBlur=9;ctx.stroke();
+  ctx.lineTo(cv.width,cv.height);ctx.lineTo(0,cv.height);ctx.closePath();
+  const g=ctx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,'rgba(0,170,255,.4)');g.addColorStop(1,'rgba(0,170,255,0)');ctx.fillStyle=g;ctx.fill();
+  setTimeout(()=>requestAnimationFrame(anim),420)})();
+}
+/* live-ish gauges + clock (sample values, gently moving) */
+setInterval(()=>{const j=(id,base,suf)=>{const e=$(id);if(!e)return;const v=Math.max(5,Math.min(96,base+Math.round(Math.sin(Date.now()/9000+base)*6)));e.style.setProperty('--v',v);e.querySelector('b').textContent=v+suf};
+ j('#gCpu',68,'%');j('#gRam',72,'%');j('#gGpu',45,'°C');
+ const u=$('#upSp'),d=$('#dnSp');if(u)u.textContent=(2.1+Math.random()*.8).toFixed(1);if(d)d.textContent=(1.5+Math.random()*.8).toFixed(1);
+ tickClock()},2600);
+function tickClock(){const t=$('#clockT'),d=$('#clockD');if(!t)return;const n=new Date();
+ t.textContent=n.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+ d.textContent=n.toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'})}
+/* starfield */
+(()=>{const cv=$('#stars'),ctx=cv.getContext('2d');let stars=[];
+ function size(){cv.width=innerWidth;cv.height=innerHeight;stars=Array.from({length:150},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.3,s:Math.random()*.16+.03}))}
+ size();addEventListener('resize',size);
+ (function anim(){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(170,225,255,.85)';
+  stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();s.y-=s.s;if(s.y<0)s.y=cv.height});
+  requestAnimationFrame(anim)})()})();
+/* header / sidebar / search / auth / floating */
+$$('.nav[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));
+$('#collapseBtn').onclick=()=>$('#sidebar').classList.toggle('collapsed');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#globSearch').focus()}});
+$('#globSearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.toLowerCase();
+ const all=NAV.flatMap(x=>x[1]);const hit=all.find(([id,label])=>label.toLowerCase().includes(q))||ROUTES.find(([r])=>r.test(q));
+ if(hit&&hit[0]&&SCREENS[hit[0]]||hit&&hit[0]==='home')go(hit[0]);else if(hit)go(hit[1]);else runCommand(e.target.value)});
+function closeAuth(){$('#authModal').classList.remove('on')}
+$('#authBtn').onclick=()=>$('#authModal').classList.add('on');
+$('#authModal').onclick=e=>{if(e.target.id==='authModal')closeAuth()};
+$('#floatBtn').onclick=()=>{const p=$('#floatPanel');p.classList.toggle('on');
+ p.innerHTML=`<h3 style="display:flex;align-items:center;gap:8px"><span class="avatar" style="width:30px;height:30px">U</span> ULTRON <span style="margin-left:auto;color:var(--grn);font-size:11px">● Online</span></h3>
+ <p style="color:var(--mut);margin:10px 0;font-size:13px">Current task: Research AI Trends 2026 — 58%<br>“Hey ULTRON” to command by voice.</p>${bar(58)}
+ <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">${['Open VS Code','Research AI','System Info'].map(c=>`<button class="chip" onclick="runCommand('${c}')">${c}</button>`).join('')}
+ <button class="chip" onclick="document.querySelector('#floatPanel').classList.remove('on');go('home')">Expand</button></div>`};
+go('home');
+</script></body></html>
