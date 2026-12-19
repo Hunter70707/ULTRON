@@ -64,7 +64,7 @@ GOOS=windows GOARCH=amd64 go build -o ULTRON.exe .
 
 ```
 ULTRON/
-├── ULTRON.exe        # In Releases — Ready-to-run Windows app
+├── ULTRON.exe        # In Releases — ready-to-run Windows app
 ├── index.html        # Complete UI (all 25 screens)
 ├── main.go           # Go wrapper — serves UI + opens browser
 ├── assets/           # Robot hero + background artwork
