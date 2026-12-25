@@ -1,3 +1,5 @@
+> **Note:** This is an earlier ULTRON UI prototype. The main, actively developed project is **[Ultra-Ultron-UI-](https://github.com/Hunter70707/Ultra-Ultron-UI-)** — start there.
+
 <div align="center">
 
 # 🤖 ULTRON — AI Assistant UI
